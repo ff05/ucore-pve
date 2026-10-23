@@ -1,0 +1,19 @@
+build-push:
+  stage: build
+  parallel:
+    matrix:
+      - BASE_IMAGE: "ghcr.io/ublue-os/ucore:stable"
+        IMAGE_SUFFIX: "ucore-pve"
+      - BASE_IMAGE: "ghcr.io/ublue-os/ucore-minimal:stable"
+        IMAGE_SUFFIX: "ucore-pve-minimal"
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
+  script:
+    - DATE_TAG=$(date +'%Y%m%d')
+    - docker build -f ./Containerfile
+        --build-arg BASE_IMAGE=$BASE_IMAGE
+        -t $CI_REGISTRY_IMAGE/$IMAGE_SUFFIX:latest
+        -t $CI_REGISTRY_IMAGE/$IMAGE_SUFFIX:$DATE_TAG
+        .
+    - docker push $CI_REGISTRY_IMAGE/$IMAGE_SUFFIX:latest
+    - docker push $CI_REGISTRY_IMAGE/$IMAGE_SUFFIX:$DATE_TAG   
