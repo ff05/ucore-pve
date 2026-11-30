@@ -11,7 +11,7 @@ jobs:
       - name: Delete old images
         uses: snok/container-retention-policy@v3.1.0
         with:
-          account: ${{ github.repository_owner }}
+          account: user
           token: ${{ secrets.PAT_CLEANUP }}
           image-names: "ucore-pve, ucore-pve-minimal"
           image-tags: "*"

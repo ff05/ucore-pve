@@ -5,8 +5,7 @@ running as **guests on Proxmox VE**, driven by the **Proxmox Cloud-Init** agent.
 
 The base OS already ships [Afterburn](https://github.com/coreos/afterburn), which has a native
 `proxmoxve` provider that reads Proxmox's Cloud-Init config-drive. A stock uCore image is only
-missing a few conveniences for a KVM/QEMU guest: the QEMU guest agent and `virtiofsd` for
-`virtio-fs` shared folders. This repository layers exactly those on top of upstream uCore and
+missing a few conveniences for a KVM/QEMU guest: the QEMU guest agent. This repository layers exactly those on top of upstream uCore and
 publishes ready-to-rebase OCI images to GitHub Container Registry.
 
 ## How Proxmox Cloud-Init works on uCore / Fedora CoreOS
@@ -55,7 +54,6 @@ sudo systemctl reboot
 | Change | Why |
 | --- | --- |
 | Installs & enables `qemu-guest-agent` | Lets Proxmox read the guest IP/hostname and do clean shutdown/reboot. |
-| Installs `virtiofsd` | Enables `virtio-fs` shared directories between host and guest. |
 | Enables `afterburn-sshkeys@core.service` | Applies SSH keys from the Cloud-Init user account every boot. |
 | Adds & enables `apply-hostname.service` | Re-applies the Cloud-Init hostname **every boot**, so template clones get their own name. |
 
