@@ -13,7 +13,7 @@ jobs:
         with:
           account: user
           token: ${{ secrets.PAT_CLEANUP }}
-          image-names: "ucore-pve, ucore-pve-minimal"
+          image-names: "*ucore-pve*"
           image-tags: "*"
           tag-selection: both
           keep-n-most-recent: 4
