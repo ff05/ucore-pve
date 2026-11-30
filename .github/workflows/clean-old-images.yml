@@ -17,3 +17,4 @@ jobs:
           image-tags: "*"
           tag-selection: both
           keep-n-most-recent: 4
+          cut-off: 1w
